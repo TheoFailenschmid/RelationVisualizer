@@ -22,7 +22,8 @@ export const useAppState = () => {
 
   const getFirstPreset = (family: Family, submode: string): ExamplePreset => {
     const list = examplePresets[family]?.[submode];
-    return list && list.length > 0 ? list[0] : defaultExample;
+    const first = list?.[0];
+    return first ?? defaultExample;
   };
 
   useEffect(() => {
