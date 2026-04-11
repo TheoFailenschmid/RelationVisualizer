@@ -19,6 +19,12 @@ export const useAppState = () => {
 
   const parseResult = useMemo(() => parseInput(jsonText), [jsonText]);
 
+
+  const getFirstPreset = (family: Family, submode: string): ExamplePreset => {
+    const list = examplePresets[family]?.[submode];
+    return list && list.length > 0 ? list[0] : defaultExample;
+  };
+
   useEffect(() => {
     if (parseResult.ok) {
       setActiveFamily(parseResult.data.family);
@@ -46,13 +52,13 @@ export const useAppState = () => {
     setActiveFamily(family);
     const submode = defaultSubmodeByFamily[family];
     setActiveSubmode(submode);
-    const preset = examplePresets[family][submode][0];
+    const preset = getFirstPreset(family, submode);
     setJsonText(stringify(preset.data));
   };
 
   const switchSubmode = (submode: string) => {
     setActiveSubmode(submode);
-    const preset = examplePresets[activeFamily][submode][0];
+    const preset = getFirstPreset(activeFamily, submode);
     setJsonText(stringify(preset.data));
   };
 

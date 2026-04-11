@@ -45,4 +45,33 @@ export const examplePresets: ExampleRegistry = {
   }
 };
 
-export const defaultExample = closureConstructExamples[0];
+
+const fallbackExample: ExamplePreset = {
+  id: 'fallback',
+  title: 'Default example',
+  data: {
+    family: 'closures',
+    submode: 'construct',
+    task: 'transitive',
+    set: ['1', '2', '3'],
+    relation: [
+      ['1', '2'],
+      ['2', '3']
+    ],
+    layoutPreset: 'irregular-exam',
+    seed: 1
+  }
+};
+
+export const defaultExample =
+  closureConstructExamples[0] ??
+  closureMultipleChoiceExamples[0] ??
+  closureReviewExamples[0] ??
+  compositionConstructExamples[0] ??
+  compositionMultipleChoiceExamples[0] ??
+  compositionReviewExamples[0] ??
+  structuresTrueFalseExamples[0] ??
+  structuresMultipleChoiceExamples[0] ??
+  structuresReviewExamples[0] ??
+  fallbackExample;
+

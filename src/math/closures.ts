@@ -30,7 +30,8 @@ export const transitiveClosure = (setIds: string[], relation: Relation): Relatio
     const i = index.get(a);
     const j = index.get(b);
     if (i !== undefined && j !== undefined) {
-      reach[i][j] = true;
+      const row = reach[i];
+      if (row) row[j] = true;
     }
   }
 
