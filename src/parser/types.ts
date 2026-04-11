@@ -8,6 +8,8 @@ import type {
   StructureLayoutPreset
 } from '@/math/types';
 
+export type { ClosureTask };
+
 export type Family = 'closures' | 'composition' | 'structures';
 
 export type StudyMode = 'practice' | 'review';

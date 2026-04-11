@@ -35,18 +35,26 @@ export const transitiveClosure = (setIds: string[], relation: Relation): Relatio
   }
 
   for (let k = 0; k < size; k += 1) {
+    const rowK = reach[k];
+    if (!rowK) continue;
     for (let i = 0; i < size; i += 1) {
-      if (!reach[i][k]) continue;
+      const rowI = reach[i];
+      if (!rowI || !rowI[k]) continue;
       for (let j = 0; j < size; j += 1) {
-        if (reach[k][j]) reach[i][j] = true;
+        if (rowK[j]) rowI[j] = true;
       }
     }
   }
 
   const pairs: Array<[string, string]> = [];
   for (let i = 0; i < size; i += 1) {
+    const row = reach[i];
+    const from = setIds[i];
+    if (!row || from === undefined) continue;
     for (let j = 0; j < size; j += 1) {
-      if (reach[i][j]) pairs.push([setIds[i], setIds[j]]);
+      if (!row[j]) continue;
+      const to = setIds[j];
+      if (to !== undefined) pairs.push([from, to]);
     }
   }
 

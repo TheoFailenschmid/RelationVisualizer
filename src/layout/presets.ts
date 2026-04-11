@@ -179,7 +179,7 @@ const layoutClustered = (
   });
 
   const positions: LayoutNode[] = nodes.map((node, idx) => {
-    const center = centers[idx % centers.length];
+    const center = centers[idx % centers.length] ?? { x: cx, y: cy };
     const x = center.x + (rng() - 0.5) * width * 0.12;
     const y = center.y + (rng() - 0.5) * height * 0.12;
     const { labelDx, labelDy } = baseLabelOffset(x, y, cx, cy);

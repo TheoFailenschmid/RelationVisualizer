@@ -9,6 +9,15 @@ import type {
   StructuresReviewInput,
   StructuresTrueFalseInput,
   NormalizedInput,
+  NormalizedClosureConstructInput,
+  NormalizedClosureMultipleChoiceInput,
+  NormalizedClosureReviewInput,
+  NormalizedCompositionConstructInput,
+  NormalizedCompositionMultipleChoiceInput,
+  NormalizedCompositionReviewInput,
+  NormalizedStructuresTrueFalseInput,
+  NormalizedStructuresMultipleChoiceInput,
+  NormalizedStructuresReviewInput,
   ParseResult,
   ClosureTask
 } from './types';
@@ -133,7 +142,7 @@ export const validateInput = (raw: unknown): ParseResult<NormalizedInput> => {
   return { ok: false, errors: ['Missing or invalid "family" or "submode".'] };
 };
 
-const validateClosureConstruct = (raw: ClosureConstructInput): ParseResult<NormalizedInput> => {
+const validateClosureConstruct = (raw: ClosureConstructInput): ParseResult<NormalizedClosureConstructInput> => {
   const errors: string[] = [];
   if (!isLabelArray(raw.set)) errors.push('"set" must be an array of strings or numbers.');
   if (!isPairArray(raw.relation)) errors.push('"relation" must be an array of 2-element arrays.');
@@ -171,7 +180,7 @@ const validateClosureConstruct = (raw: ClosureConstructInput): ParseResult<Norma
   };
 };
 
-const validateClosureMultipleChoice = (raw: ClosureMultipleChoiceInput): ParseResult<NormalizedInput> => {
+const validateClosureMultipleChoice = (raw: ClosureMultipleChoiceInput): ParseResult<NormalizedClosureMultipleChoiceInput> => {
   const errors: string[] = [];
   const warnings: string[] = [];
   if (!isLabelArray(raw.set)) errors.push('"set" must be an array of strings or numbers.');
@@ -250,7 +259,7 @@ const validateClosureMultipleChoice = (raw: ClosureMultipleChoiceInput): ParseRe
   };
 };
 
-const validateClosureReview = (raw: ClosureReviewInput): ParseResult<NormalizedInput> => {
+const validateClosureReview = (raw: ClosureReviewInput): ParseResult<NormalizedClosureReviewInput> => {
   const base = validateClosureConstruct({
     family: 'closures',
     submode: 'construct',
@@ -276,7 +285,7 @@ const validateClosureReview = (raw: ClosureReviewInput): ParseResult<NormalizedI
   };
 };
 
-const validateCompositionConstruct = (raw: CompositionConstructInput): ParseResult<NormalizedInput> => {
+const validateCompositionConstruct = (raw: CompositionConstructInput): ParseResult<NormalizedCompositionConstructInput> => {
   const errors: string[] = [];
   if (!isLabelArray(raw.X)) errors.push('"X" must be an array of strings or numbers.');
   if (!isLabelArray(raw.Y)) errors.push('"Y" must be an array of strings or numbers.');
@@ -315,7 +324,7 @@ const validateCompositionConstruct = (raw: CompositionConstructInput): ParseResu
 
 const validateCompositionMultipleChoice = (
   raw: CompositionMultipleChoiceInput
-): ParseResult<NormalizedInput> => {
+): ParseResult<NormalizedCompositionMultipleChoiceInput> => {
   const errors: string[] = [];
   const warnings: string[] = [];
   if (!isLabelArray(raw.X)) errors.push('"X" must be an array of strings or numbers.');
@@ -392,7 +401,7 @@ const validateCompositionMultipleChoice = (
   };
 };
 
-const validateCompositionReview = (raw: CompositionReviewInput): ParseResult<NormalizedInput> => {
+const validateCompositionReview = (raw: CompositionReviewInput): ParseResult<NormalizedCompositionReviewInput> => {
   const base = validateCompositionConstruct({
     family: 'composition',
     submode: 'construct',
@@ -418,7 +427,7 @@ const validateCompositionReview = (raw: CompositionReviewInput): ParseResult<Nor
   };
 };
 
-const validateStructuresTrueFalse = (raw: StructuresTrueFalseInput): ParseResult<NormalizedInput> => {
+const validateStructuresTrueFalse = (raw: StructuresTrueFalseInput): ParseResult<NormalizedStructuresTrueFalseInput> => {
   const errors: string[] = [];
   if (!isLabelArray(raw.set)) errors.push('"set" must be an array of strings or numbers.');
   if (!isPairArray(raw.relation)) errors.push('"relation" must be an array of 2-element arrays.');
@@ -463,7 +472,7 @@ const validateStructuresTrueFalse = (raw: StructuresTrueFalseInput): ParseResult
 
 const validateStructuresMultipleChoice = (
   raw: StructuresMultipleChoiceInput
-): ParseResult<NormalizedInput> => {
+): ParseResult<NormalizedStructuresMultipleChoiceInput> => {
   const errors: string[] = [];
   const warnings: string[] = [];
   if (!isLabelArray(raw.set)) errors.push('"set" must be an array of strings or numbers.');
@@ -541,7 +550,7 @@ const validateStructuresMultipleChoice = (
   };
 };
 
-const validateStructuresReview = (raw: StructuresReviewInput): ParseResult<NormalizedInput> => {
+const validateStructuresReview = (raw: StructuresReviewInput): ParseResult<NormalizedStructuresReviewInput> => {
   const base = validateStructuresTrueFalse({
     family: 'structures',
     submode: 'true-false',

@@ -2,7 +2,11 @@
   "compilerOptions": {
     "target": "ES2020",
     "useDefineForClassFields": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2020",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "Bundler",
@@ -16,14 +20,36 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/components/*": ["src/components/*"],
-      "@/math/*": ["src/math/*"],
-      "@/layout/*": ["src/layout/*"],
-      "@/render/*": ["src/render/*"],
-      "@/parser/*": ["src/parser/*"],
-      "@/state/*": ["src/state/*"],
-      "@/examples/*": ["src/examples/*"]
+      "@/components/*": [
+        "src/components/*"
+      ],
+      "@/math/*": [
+        "src/math/*"
+      ],
+      "@/layout/*": [
+        "src/layout/*"
+      ],
+      "@/render/*": [
+        "src/render/*"
+      ],
+      "@/parser/*": [
+        "src/parser/*"
+      ],
+      "@/state/*": [
+        "src/state/*"
+      ],
+      "@/examples/*": [
+        "src/examples/*"
+      ],
+      "@/parser": [
+        "src/parser/index.ts"
+      ],
+      "@/examples": [
+        "src/examples/index.ts"
+      ]
     }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }
